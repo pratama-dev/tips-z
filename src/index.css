@@ -1,0 +1,54 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+html, body { overflow-x: clip; }
+body { @apply bg-sky text-ink font-sans; }
+@layer components {
+  .card { @apply bg-white border-2 border-line rounded-2xl p-5; box-shadow: 0 4px 0 #cfe3f5; transition: transform .15s ease, box-shadow .15s ease; }
+  button.card:hover, a.card:hover { transform: translateY(-2px); box-shadow: 0 6px 0 #cfe3f5; }
+  button.card:active, a.card:active { transform: translateY(1px); box-shadow: 0 2px 0 #cfe3f5; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold active:translate-y-0.5 disabled:opacity-50; transition: transform .15s ease, box-shadow .15s ease, filter .15s ease, opacity .15s ease, background-color .15s ease; }
+  .btn:not(:disabled):hover { filter: brightness(1.05); transform: translateY(-1px); }
+  .btn-y { @apply btn bg-amber text-ink; box-shadow: 0 4px 0 #c9920a; }
+  .btn-y:not(:disabled):active { box-shadow: 0 1px 0 #c9920a; }
+  .btn-b { @apply btn bg-brand text-white; box-shadow: 0 4px 0 #084a8a; }
+  .btn-b:not(:disabled):active { box-shadow: 0 1px 0 #084a8a; }
+  .btn-n { @apply btn bg-navy text-white; box-shadow: 0 4px 0 #061e35; }
+  .btn-n:not(:disabled):active { box-shadow: 0 1px 0 #061e35; }
+  .btn-w { @apply btn bg-white border-2 border-line text-ink; box-shadow: 0 3px 0 #cfe3f5; }
+  .btn-w:not(:disabled):active { box-shadow: 0 1px 0 #cfe3f5; }
+  .input { @apply w-full rounded-xl border-2 border-line bg-white px-4 py-3 text-sm outline-none focus:border-brand; transition: border-color .15s ease, background-color .15s ease, box-shadow .15s ease; }
+  .label { @apply block text-xs font-bold mb-1.5 text-ink; }
+  .chip { @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-bold; }
+}
+
+/* fokus keyboard yang jelas di semua elemen interaktif */
+:focus-visible { outline: 3px solid #0b6ec5 !important; outline-offset: 2px !important; }
+.btn-y:focus-visible, .btn-n:focus-visible { outline-color: #10294a !important; }
+
+/* ==== animasi mikro & transisi halaman ==== */
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.page-enter { animation: fadeInUp .35s cubic-bezier(.16,1,.3,1) both; }
+
+@keyframes backdropIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes modalIn { from { opacity: 0; transform: scale(.95) translateY(4px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+.modal-backdrop { animation: backdropIn .18s ease both; }
+.modal-panel { animation: modalIn .22s cubic-bezier(.16,1,.3,1) both; }
+
+.toast { opacity: 0; transform: translate(-50%, 14px) scale(.98); transition: opacity .25s ease, transform .25s cubic-bezier(.16,1,.3,1); pointer-events: none; }
+.toast-show { opacity: 1; transform: translate(-50%, 0) scale(1); }
+
+.spinner { width: 14px; height: 14px; border-radius: 9999px; border: 2px solid rgba(255,255,255,.35); border-top-color: #fff; display: inline-block; animation: spin .7s linear infinite; flex: none; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@keyframes lpFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+@keyframes lpRing { 0% { transform: scale(1); opacity: .8; } 100% { transform: scale(2.6); opacity: 0; } }
+.lp-float { animation: lpFloat 4s ease-in-out infinite; }
+.lp-slow { animation-duration: 6s; }
+.lp-ring { transform-box: fill-box; transform-origin: center; animation: lpRing 1.4s ease-out infinite; }
+
+@keyframes waveBar { 0%, 100% { height: 4px; } 50% { height: 16px; } }
+.wave-bar { height: 4px; animation: waveBar .9s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .page-enter, .modal-backdrop, .modal-panel, .toast, .spinner, .lp-float, .lp-ring, .wave-bar { animation: none !important; transition: none !important; }
+  .btn, .card, .input { transition: none !important; }
+}
